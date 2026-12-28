@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace Scraper\ScraperUPS\Response\UploadRequest;
 
+use Symfony\Component\Serializer\Attribute\SerializedName;
+
 class Response
 {
+    #[SerializedName('responseStatus')]
     public ?ResponseStatus $responseStatus = null;
 
     /** @var array<int, Alert> */
     public array $alert = [];
+    #[SerializedName('transactionReference')]
     public ?TransactionReference $transactionReference = null;
 
     /** @var array<int, Error> */
